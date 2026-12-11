@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚡ 2027 电脑资讯社 · 极客破冰大作战</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ink: #081221;
+      --bg-stage: #0e1e36;
+      --bg-tint: #152947;
+      --line: rgba(165, 196, 235, 0.18);
+      --text-main: #f3f7fc;
+      --text-muted: #9eb3cf;
+      --accent-cyan: #1AD1E5;
+      --accent-amber: #FFB020;
+      --accent-coral: #F43F5E;
+      --accent-mint: #10B981;
+
+      --text-heading: 1.75rem;
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background: radial-gradient(1100px 620px at 50% -10%, #17335c 0%, var(--bg-ink) 68%);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* Single-line compact top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 18, 33, 0.84);
+      backdrop-filter: blur(12px);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Connected segmented mode tabs */
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--bg-stage);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .mode-tab:hover { color: var(--text-main); }
+    .mode-tab[aria-selected="true"] {
+      background: var(--accent-cyan);
+      color: #061320;
+    }
+
+    /* Team scoreboard + utility controls */
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .score-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-stage);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 12px;
+    }
+
+    .team-score {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .team-omega { color: var(--accent-amber); }
+    .team-delta { color: var(--accent-cyan); }
+
+    .score-num {
+      font-size: var(--text-body);
+      font-weight: 800;
+      min-width: 22px;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    .step-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-tint);
+      color: var(--text-main);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+      transition: background-color 150ms var(--ease-out);
+    }
+    .step-btn:hover { background: rgba(26, 209, 229, 0.24); }
+
+    .util-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-stage);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .util-btn:hover { color: var(--text-main); border-color: var(--accent-cyan); }
+
+    /* Main interactive stage */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .stage-surface {
+      background: linear-gradient(180deg, rgba(21, 41, 71, 0.72) 0%, rgba(14, 30, 54, 0.92) 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px 40px;
+      position: relative;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    h1, h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .hint-line {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    /* Big projector prompt display */
+    .arena-center {
+      text-align: center;
+      padding: 36px 12px 28px;
+    }
+
+    .display-topic {
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin: 18px auto;
+      max-width: 22ch;
+    }
+
+    .sub-copy {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Primary action CTA */
+    .cta-primary {
+      appearance: none;
+      border: none;
+      background: var(--accent-cyan);
+      color: #061320;
+      font-family: inherit;
+      font-size: var(--text-body);
+      font-weight: 800;
+      padding: 15px 34px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      background: #3be0f2;
+    }
+    .cta-primary.danger {
+      background: var(--accent-coral);
+      color: #fff;
+    }
+    .cta-primary.amber {
+      background: var(--accent-amber);
+      color: #1a1002;
+    }
+
+    /* Bomb visual core */
+    .bomb-core {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      font-size: 4.2rem;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.24) 0%, rgba(14, 30, 54, 0.9) 72%);
+      border: 3px solid rgba(244, 63, 94, 0.45);
+      transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .bomb-core.ticking {
+      border-color: var(--accent-coral);
+      animation: pulseBomb 0.55s infinite alternate var(--ease-out);
+    }
+
+    .bomb-core.exploded {
+      background: radial-gradient(circle, rgba(255, 176, 32, 0.45) 0%, rgba(244, 63, 94, 0.25) 75%);
+      border-color: var(--accent-amber);
+      transform: scale(1.12);
+    }
+
+    @keyframes pulseBomb {
+      from { transform: scale(0.96); }
+      to { transform: scale(1.07); }
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .shake { animation: screenShake 420ms var(--ease-out); }
+
+    .penalty-box {
+      margin: 22px auto 0;
+      padding: 18px 24px;
+      max-width: 58ch;
+      background: rgba(244, 63, 94, 0.14);
+      border-left: 4px solid var(--accent-coral);
+      border-radius: 10px;
+      font-size: var(--text-body);
+      text-align: left;
+      display: none;
+    }
+    .penalty-box.show { display: block; }
+
+    /* Controls bar below arena */
+    .control-strip {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .inline-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    select, input[type="number"], input[type="text"], textarea {
+      background: var(--bg-ink);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent-cyan); }
+
+    /* Mode 2: Mystery Box layout */
+    .split-workspace {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      padding-top: 24px;
+      align-items: start;
+    }
+
+    .slot-winner {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--accent-amber);
+      letter-spacing: -0.03em;
+      min-height: 1.3em;
+      margin-bottom: 14px;
+    }
+
+    .question-sheet {
+      background: rgba(8, 18, 33, 0.65);
+      border-top: 2px solid var(--accent-cyan);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 16px 0 24px;
+      font-size: var(--text-body);
+      line-height: 1.6;
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .config-pane {
+      background: rgba(8, 18, 33, 0.52);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .segmented-small {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .seg-opt {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg-opt.active {
+      background: var(--bg-tint);
+      color: var(--text-main);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Mode 3: Shortcut Blitz */
+    .keycap-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0 14px;
+      flex-wrap: wrap;
+      min-height: 76px;
+    }
+
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 74px;
+      padding: 14px 20px;
+      background: var(--bg-ink);
+      border: 2px solid var(--accent-cyan);
+      border-bottom-width: 6px;
+      border-radius: 12px;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .key-plus {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .award-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .text-action {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .text-action:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--text-main);
+    }
+    .text-action.omega-win { border-color: var(--accent-amber); color: var(--accent-amber); }
+    .text-action.delta-win { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    /* Mode 4: Omega & Delta self-grouping guidance */
+    .alliance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .alliance-pane {
+      padding: 28px;
+      border-radius: 18px;
+      background: rgba(8, 18, 33, 0.58);
+      border-top: 4px solid var(--accent-amber);
+    }
+    .alliance-pane.delta {
+      border-top-color: var(--accent-cyan);
+    }
+
+    .greek-mark {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 12px;
+      color: var(--accent-amber);
+    }
+    .alliance-pane.delta .greek-mark { color: var(--accent-cyan); }
+
+    .alliance-body {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-top: 10px;
+    }
+
+    .rule-banner {
+      margin-top: 26px;
+      padding: 20px 24px;
+      background: rgba(26, 209, 229, 0.09);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: 12px;
+      font-size: var(--text-body);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 860px) {
+      .topbar { padding: 12px 16px; }
+      main { padding: 18px 14px 28px; }
+      .stage-surface { padding: 24px 18px; }
+      .split-workspace, .alliance-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="brand">⚡ 2027 电脑资讯社 · 极客破冰大作战</div>
+
+    <nav class="mode-tabs" role="tablist" aria-label="破冰游戏切换">
+      <button class="mode-tab" role="tab" aria-selected="true" onclick="switchMode('bomb', this)">💣 科技传炸弹</button>
+      <button class="mode-tab" role="tab" aria-selected="false" onclick="switchMode('box', this)">🎲 极客盲盒抽签</button>
+      <button class="mode-tab" role="tab" aria-selected="false" onclick="switchMode('shortcut', this)">⌨️ 救命快捷键抢答</button>
+      <button class="mode-tab" role="tab" aria-selected="false" onclick="switchMode('groups', this)">⚡ Ω / Δ 分组指引</button>
+    </nav>
+
+    <div class="hud-right">
+      <div class="score-strip" aria-label="团队计分板">
+        <div class="team-score team-omega">
+          <span>Ω</span>
+          <button class="step-btn" onclick="addScore('omega', -1)" aria-label="Omega 减分">-</button>
+          <span id="scoreOmega" class="score-num">0</span>
+          <button class="step-btn" onclick="addScore('omega', 1)" aria-label="Omega 加分">+</button>
+        </div>
+        <div class="team-score team-delta">
+          <span>Δ</span>
+          <button class="step-btn" onclick="addScore('delta', -1)" aria-label="Delta 减分">-</button>
+          <span id="scoreDelta" class="score-num">0</span>
+          <button class="step-btn" onclick="addScore('delta', 1)" aria-label="Delta 加分">+</button>
+        </div>
+      </div>
+      <button id="muteBtn" class="util-btn" onclick="toggleMute()">🔊 音效开</button>
+      <button class="util-btn" onclick="toggleFull()">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- MODE 1: TECH BOMB -->
+    <section id="panel-bomb" class="panel active" role="tabpanel">
+      <div id="bombStage" class="stage-surface">
+        <div class="stage-header">
+          <h1>科技传炸弹：快答大逃杀</h1>
+          <span class="hint-line">按空格键（Space）即可启动或换下一题</span>
+        </div>
+
+        <div class="arena-center">
+          <div id="bombIcon" class="bomb-core">💣</div>
+          <div id="bombTopic" class="display-topic">点击下方按钮引爆第一轮话题</div>
+          <p id="bombSub" class="sub-copy">全班按座位接龙或传物品，每人说出一个不重复的答案才能传给下一位，炸弹随时引爆！</p>
+
+          <div id="bombPenalty" class="penalty-box"></div>
+
+          <div style="margin-top: 28px;">
+            <button id="bombActionBtn" class="cta-primary danger" onclick="toggleBomb()">引爆倒计时</button>
+          </div>
+        </div>
+
+        <div class="control-strip">
+          <label class="inline-field">
+            <span>随机引爆时长：</span>
+            <select id="bombDuration">
+              <option value="8-14">刺激快节奏（8 至 14 秒）</option>
+              <option value="12-20" selected>标准课堂版（12 至 20 秒）</option>
+              <option value="18-28">长龙接力版（18 至 28 秒）</option>
+            </select>
+          </label>
+          <button class="text-action" onclick="nextBombTopicOnly()">仅更换话题</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: MYSTERY BOX -->
+    <section id="panel-box" class="panel" role="tabpanel">
+      <div class="stage-surface">
+        <div class="stage-header">
+          <h2>极客盲盒抽签与趣味快问快答</h2>
+          <span class="hint-line">支持无名单直接抽座号，或贴入全班姓名</span>
+        </div>
+
+        <div class="split-workspace">
+          <div class="arena-center" style="padding-top: 12px;">
+            <div id="boxWinner" class="slot-winner">等待开启盲盒</div>
+            <div id="boxQuestion" class="question-sheet">抽中幸运同学后，这里会同步翻开一张零尴尬趣味快问快答卡！</div>
+            <button id="boxDrawBtn" class="cta-primary amber" onclick="drawMysteryBox()">开启极客盲盒</button>
+            <div class="award-bar">
+              <button class="text-action" onclick="shuffleBoxQuestion()">换一道趣味题</button>
+              <button class="text-action" onclick="resetDrawnPool()">重置已抽记录</button>
+            </div>
+          </div>
+
+          <div class="config-pane">
+            <div class="segmented-small">
+              <button id="modeSeatBtn" class="seg-opt active" onclick="setBoxSource('seat')">座号模式（免名单）</button>
+              <button id="modeNameBtn" class="seg-opt" onclick="setBoxSource('name')">姓名名单模式</button>
+            </div>
+
+            <div id="seatConfig">
+              <label class="inline-field" style="justify-content: space-between; width: 100%;">
+                <span>现场总人数（1 号至 N 号）：</span>
+                <input type="number" id="seatTotal" value="35" min="2" max="200" style="width: 90px;" onchange="resetDrawnPool()" />
+              </label>
+            </div>
+
+            <div id="nameConfig" style="display: none;">
+              <textarea id="nameListInput" placeholder="每行输入一个学生名字，例如：&#10;陈小明&#10;林晓华&#10;黄俊杰" oninput="resetDrawnPool()"></textarea>
+            </div>
+
+            <label class="inline-field">
+              <input type="checkbox" id="noRepeatCheck" checked />
+              <span>抽过的人不重复抽中（剩余：<strong id="remainCount">35</strong>）</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: SHORTCUT BLITZ -->
+    <section id="panel-shortcut" class="panel" role="tabpanel">
+      <div class="stage-surface">
+        <div class="stage-header">
+          <h2>救命快捷键闪电抢答</h2>
+          <span id="scProgress" class="hint-line">第 1 / 12 题</span>
+        </div>
+
+        <div class="arena-center">
+          <div id="scScenario" class="display-topic">惨案现场加载中...</div>
+          <p id="scHint" class="sub-copy">看哪一组先喊出正确的 Windows 救命快捷键！</p>
+
+          <div id="scAnswerArea" class="keycap-row">
+            <span class="hint-line">（抢答后点击下方按钮揭晓立体键帽）</span>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button id="scMainBtn" class="cta-primary" onclick="stepShortcut()">揭晓救命快捷键</button>
+          </div>
+
+          <div class="award-bar">
+            <button class="text-action omega-win" onclick="awardTeam('omega')">🏆 Ω 组抢答正确 +1</button>
+            <button class="text-action delta-win" onclick="awardTeam('delta')">🏆 Δ 组抢答正确 +1</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 4: OMEGA & DELTA SELF-GROUPING STATEMENT -->
+    <section id="panel-groups" class="panel" role="tabpanel">
+      <div class="stage-surface">
+        <div class="stage-header">
+          <h2>2027 双组自由结盟：Omega (Ω) 与 Delta (Δ)</h2>
+          <span class="hint-line">From User to Creator · Learn · Build · Ship</span>
+        </div>
+
+        <div class="alliance-grid">
+          <div class="alliance-pane">
+            <div class="greek-mark">Ω · Omega</div>
+            <p class="alliance-body">象征稳固的底层力量与系统驱动力。无论你是零基础新生还是有经验的旧生，只要愿意动手探索、稳扎稳打做出实用作品，欢迎加入 Omega！</p>
+          </div>
+
+          <div class="alliance-pane delta">
+            <div class="greek-mark">Δ · Delta</div>
+            <p class="alliance-body">象征变化、突破与创造改变的行动力。喜欢尝试新点子、用 AI 与创意工具把想法变成现实，欢迎与伙伴一起结盟加入 Delta！</p>
+          </div>
+        </div>
+
+        <div class="rule-banner">
+          <strong>分组规则说明：</strong>本年度社团实行双组协作制，<strong>不设电脑自动随机分配，也不设技能门槛</strong>。破冰游戏结束后，请同学们自行寻找伙伴组建并选择加入 <strong>Omega (Ω)</strong> 或 <strong>Delta (Δ)</strong>（保持两组总人数大致均衡，鼓励高年级带低年级），选定后向老师与执委完成新学年名册登记！
+        </div>
+
+        <div class="control-strip">
+          <span class="hint-line">破冰比赛结束？点击右侧为今日获胜队伍喝彩！</span>
+          <button class="cta-primary" onclick="celebrateVictory()">🎉 鸣放破冰礼花</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 原生 Web Audio API 街机合成音效（免外部音频文件，离线与 GitHub Pages 秒响）
+    // =========================================================================
+    let audioCtx = null;
+    let muted = false;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playTone(freq, type, duration, vol = 0.14) {
+      if (muted) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function sfxTick(high = false) { playTone(high ? 980 : 660, "triangle", 0.07, 0.16); }
+    function sfxWin() {
+      playTone(523.25, "sine", 0.12, 0.18);
+      setTimeout(() => playTone(659.25, "sine", 0.12, 0.18), 90);
+      setTimeout(() => playTone(783.99, "sine", 0.24, 0.2), 180);
+    }
+    function sfxBoom() {
+      if (muted) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const bufferSize = audioCtx.sampleRate * 0.55;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.14));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.42, audioCtx.currentTime);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+    }
+
+    function toggleMute() {
+      muted = !muted;
+      document.getElementById("muteBtn").textContent = muted ? "🔇 已静音" : "🔊 音效开";
+    }
+
+    function toggleFull() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 彩带粒子特效（Canvas）
+    // =========================================================================
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function burstConfetti(colors = ["#1AD1E5", "#FFB020", "#10B981", "#F43F5E"]) {
+      for (let i = 0; i < 85; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.42,
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 0.85) * 16,
+          size: 6 + Math.random() * 6,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+      }
+      if (particles.length <= 85) requestAnimationFrame(stepParticles);
+    }
+
+    function stepParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.36;
+        p.rot += p.vr;
+        p.life *= 0.975;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      }
+      if (particles.length > 0) requestAnimationFrame(stepParticles);
+    }
+
+    // =========================================================================
+    // 顶部导航与 Ω / Δ 计分板
+    // =========================================================================
+    let currentMode = "bomb";
+    const scores = { omega: 0, delta: 0 };
+
+    function switchMode(mode, tabEl) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-tab").forEach(b => b.setAttribute("aria-selected", "false"));
+      tabEl.setAttribute("aria-selected", "true");
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + mode).classList.add("active");
+    }
+
+    function addScore(team, delta) {
+      scores[team] = Math.max(0, scores[team] + delta);
+      document.getElementById(team === "omega" ? "scoreOmega" : "scoreDelta").textContent = scores[team];
+      if (delta > 0) sfxWin();
+    }
+
+    function awardTeam(team) {
+      addScore(team, 1);
+      burstConfetti(team === "omega" ? ["#FFB020", "#FDE68A"] : ["#1AD1E5", "#A5F3FC"]);
+    }
+
+    function celebrateVictory() {
+      sfxWin();
+      burstConfetti();
+    }
+
+    // =========================================================================
+    // 模式 1：💣 科技传炸弹（5 秒快答大逃杀）
+    // =========================================================================
+    const BOMB_TOPICS = [
+      "说出一个你手机里装的 App 名字！",
+      "说出一个电脑或手机品牌（如 Apple、ASUS）！",
+      "说出键盘上的任意一个按键名称！",
+      "说出一个能上网看视频或听歌的网站/平台！",
+      "说出一个你在学校认识的科目或社团名字！",
+      "说出一个你知道的 AI 工具或科技词（如 Gemini、Wi-Fi）！",
+      "说出一个电脑出故障时的常见症状（如蓝屏、断网）！",
+      "说出一个电子游戏或手游的名字！",
+      "说出一种可以存文件的东西（如 U 盘、Google Drive）！",
+      "说出一样必须插电或充电才能用的电子产品！"
+    ];
+
+    const BOMB_PENALTIES = [
+      "🎤 幸运中奖！请大声报出你的【姓名 + 班级】，并分享你手机里最常打开的 1 个 App！",
+      "⚡ 幸运中奖！请报出你的【姓名 + 班级】，并说说今年在电脑资讯社你最想做出什么酷东西！",
+      "🧋 幸运中奖！请报出你的【姓名 + 班级】，并揭晓：如果断网一天，你会干嘛消磨时间？",
+      "🎮 幸运中奖！请报出你的【姓名 + 班级】，并用 3 个词形容你自己的性格！"
+    ];
+
+    let bombRunning = false;
+    let bombEndTime = 0;
+    let bombTickTimeout = null;
+    let bombTopicIdx = -1;
+
+    function pickNextBombTopic() {
+      bombTopicIdx = (bombTopicIdx + 1) % BOMB_TOPICS.length;
+      document.getElementById("bombTopic").textContent = BOMB_TOPICS[bombTopicIdx];
+    }
+
+    function nextBombTopicOnly() {
+      pickNextBombTopic();
+      sfxTick(false);
+    }
+
+    function toggleBomb() {
+      if (bombRunning) {
+        stopBombManually();
+        return;
+      }
+      pickNextBombTopic();
+      const range = document.getElementById("bombDuration").value.split("-").map(Number);
+      const durationMs = (range[0] + Math.random() * (range[1] - range[0])) * 1000;
+      bombEndTime = performance.now() + durationMs;
+      bombRunning = true;
+
+      const icon = document.getElementById("bombIcon");
+      icon.textContent = "💣";
+      icon.className = "bomb-core ticking";
+      document.getElementById("bombPenalty").classList.remove("show");
+      document.getElementById("bombSub").textContent = "快答并立刻传给下一位！答案不能重复，炸弹倒计时隐藏进行中...";
+      document.getElementById("bombActionBtn").textContent = "提前暂停";
+
+      scheduleBombTick(durationMs);
+    }
+
+    function scheduleBombTick(totalMs) {
+      if (!bombRunning) return;
+      const remain = bombEndTime - performance.now();
+      if (remain <= 0) {
+        explodeBomb();
+        return;
+      }
+      const progress = 1 - remain / totalMs;
+      sfxTick(progress > 0.72);
+      const nextDelay = Math.max(110, 620 - progress * 510);
+      bombTickTimeout = setTimeout(() => scheduleBombTick(totalMs), nextDelay);
+    }
+
+    function stopBombManually() {
+      bombRunning = false;
+      clearTimeout(bombTickTimeout);
+      document.getElementById("bombIcon").className = "bomb-core";
+      document.getElementById("bombActionBtn").textContent = "重新引爆下一轮";
+      document.getElementById("bombSub").textContent = "已暂停，准备好后随时开启下一轮！";
+    }
+
+    function explodeBomb() {
+      bombRunning = false;
+      clearTimeout(bombTickTimeout);
+      sfxBoom();
+
+      const stage = document.getElementById("bombStage");
+      stage.classList.remove("shake");
+      void stage.offsetWidth;
+      stage.classList.add("shake");
+
+      const icon = document.getElementById("bombIcon");
+      icon.textContent = "💥";
+      icon.className = "bomb-core exploded";
+      document.getElementById("bombSub").textContent = "时间到！炸弹在谁手上？请大家掌声欢迎！";
+
+      const pen = BOMB_PENALTIES[Math.floor(Math.random() * BOMB_PENALTIES.length)];
+      const penBox = document.getElementById("bombPenalty");
+      penBox.textContent = pen;
+      penBox.classList.add("show");
+
+      document.getElementById("bombActionBtn").textContent = "下一轮传炸弹";
+      burstConfetti(["#F43F5E", "#FFB020"]);
+    }
+
+    // =========================================================================
+    // 模式 2：🎲 极客盲盒抽签 + 趣味快问快答
+    // =========================================================================
+    const ICEBREAKER_QUESTIONS = [
+      "如果明天全世界断网 24 小时，你觉得自己最难熬的一件事是什么？",
+      "如果能给自己的大脑加装一个外挂：你选「过目不忘无限硬盘」还是「1 秒算完数学题的超强 CPU」？",
+      "说出你手机或电脑里最舍不得卸载的 1 个软件/游戏，为什么？",
+      "你以前有没有干过什么搞笑的“电脑翻车事件”（比如忘存文件、误删东西）？",
+      "如果让 AI 帮你完成一件日常琐事（不准说抄作业！），你最希望它帮你干嘛？",
+      "今年在电脑资讯社，你最期待学会做海报、上线个人网站、还是自己做实用小工具？",
+      "分享一个你平时最常看的 YouTube 频道或最喜欢的兴趣爱好！",
+      "如果用一种食物或饮料形容你今天的开学心情，会是什么？",
+      "你是“桌面干干净净强迫症”，还是“桌面塞满 100 个图标依然找得到”派？",
+      "如果给你 RM 3,000 升级装备，你会买台式电脑、平板、还是手机？"
+    ];
+
+    let boxSource = "seat";
+    let drawnSet = new Set();
+    let rollingBox = false;
+
+    function setBoxSource(src) {
+      boxSource = src;
+      document.getElementById("modeSeatBtn").classList.toggle("active", src === "seat");
+      document.getElementById("modeNameBtn").classList.toggle("active", src === "name");
+      document.getElementById("seatConfig").style.display = src === "seat" ? "block" : "none";
+      document.getElementById("nameConfig").style.display = src === "name" ? "block" : "none";
+      resetDrawnPool();
+    }
+
+    function getCandidatePool() {
+      if (boxSource === "seat") {
+        const n = Math.max(2, Math.min(200, Number(document.getElementById("seatTotal").value) || 35));
+        return Array.from({ length: n }, (_, i) => `座号 #${i + 1}`);
+      }
+      return document.getElementById("nameListInput").value
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function updateRemainBadge() {
+      const all = getCandidatePool();
+      const remain = all.filter(x => !drawnSet.has(x)).length;
+      document.getElementById("remainCount").textContent = remain;
+    }
+
+    function resetDrawnPool() {
+      drawnSet.clear();
+      updateRemainBadge();
+    }
+
+    function shuffleBoxQuestion() {
+      const q = ICEBREAKER_QUESTIONS[Math.floor(Math.random() * ICEBREAKER_QUESTIONS.length)];
+      document.getElementById("boxQuestion").textContent = "💬 快问快答：" + q;
+      sfxTick(true);
+    }
+
+    function drawMysteryBox() {
+      if (rollingBox) return;
+      const all = getCandidatePool();
+      if (all.length === 0) {
+        document.getElementById("boxWinner").textContent = "请先输入至少 2 个名字";
+        return;
+      }
+      const noRepeat = document.getElementById("noRepeatCheck").checked;
+      let pool = noRepeat ? all.filter(x => !drawnSet.has(x)) : all;
+      if (pool.length === 0) {
+        drawnSet.clear();
+        pool = all;
+      }
+
+      rollingBox = true;
+      const winnerEl = document.getElementById("boxWinner");
+      let ticks = 0;
+      const totalTicks = 16;
+
+      const timer = setInterval(() => {
+        winnerEl.textContent = all[Math.floor(Math.random() * all.length)];
+        sfxTick(false);
+        ticks++;
+        if (ticks >= totalTicks) {
+          clearInterval(timer);
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          if (noRepeat) drawnSet.add(chosen);
+          winnerEl.textContent = "🎉 " + chosen;
+          shuffleBoxQuestion();
+          updateRemainBadge();
+          sfxWin();
+          burstConfetti(["#FFB020", "#1AD1E5"]);
+          rollingBox = false;
+        }
+      }, 65);
+    }
+
+    // =========================================================================
+    // 模式 3：⌨️ 救命快捷键闪电抢答（12 题）
+    // =========================================================================
+    const SHORTCUT_QUIZ = [
+      { q: "手滑把刚打完的 1000 字作文全删掉了，哪组快捷键一秒救回？", keys: ["Ctrl", "Z"], note: "后悔药神技：撤销上一步操作！" },
+      { q: "查资料时手滑把浏览器重要网页标签关掉了，怎么一秒复活它？", keys: ["Ctrl", "Shift", "T"], note: "自动恢复刚刚关闭的浏览器标签页！" },
+      { q: "想截取屏幕上一小块重点图贴进报告里，按什么呼叫系统截图？", keys: ["Win", "Shift", "S"], note: "Windows 11 原生自由框选截图工具！" },
+      { q: "某个软件彻底卡死点不动，怎么直接呼叫「任务管理器」强制结束它？", keys: ["Ctrl", "Shift", "Esc"], note: "比 Ctrl+Alt+Del 更快，一步直达任务管理器！" },
+      { q: "桌面开了十几个乱七八糟的窗口，怎么一秒全部收起切回干净桌面？", keys: ["Win", "D"], note: "再按一次还能把刚才的窗口原样恢复！" },
+      { q: "联课中途去洗手间，怎么一秒锁住电脑屏幕防止同学恶作剧？", keys: ["Win", "L"], note: "安全好习惯：人离开座位随手锁屏！" },
+      { q: "在一篇 50 页的电脑讲义里想瞬间定位某个关键词，按什么？", keys: ["Ctrl", "F"], note: "Find 查找神技，网页、PDF、Word 全通用！" },
+      { q: "复制了好几段不同资料，怎么打开「剪贴板历史记录」找回前几次复制的内容？", keys: ["Win", "V"], note: "开启后可同时保留最近复制过的多条文字与截图！" },
+      { q: "不用鼠标去点叉叉，怎么快速关闭当前正在使用的整个软件窗口？", keys: ["Alt", "F4"], note: "老牌关窗快捷键（小心别在没保存时乱按！）" },
+      { q: "一边看 Gemini 提示词、一边写报告，怎么快速在两个软件窗口之间来回切换？", keys: ["Alt", "Tab"], note: "双手不离键盘极速切窗口！" },
+      { q: "想把一整页文字或文件夹里的所有照片一次性全部选中，按什么？", keys: ["Ctrl", "A"], note: "Select All 一键全选！" },
+      { q: "不用去开始菜单翻找，怎么直接打开 Windows「文件资源管理器」看 U 盘？", keys: ["Win", "E"], note: "一秒打开我的电脑 / 文件资源管理器！" }
+    ];
+
+    let scIndex = 0;
+    let scRevealed = false;
+
+    function renderShortcutQuestion() {
+      const item = SHORTCUT_QUIZ[scIndex];
+      document.getElementById("scProgress").textContent = `第 ${scIndex + 1} / ${SHORTCUT_QUIZ.length} 题`;
+      document.getElementById("scScenario").textContent = item.q;
+      document.getElementById("scHint").textContent = "Omega (Ω) 与 Delta (Δ) 准备抢答！";
+      document.getElementById("scAnswerArea").innerHTML = `<span class="hint-line">（抢答后按空格键或点击下方按钮揭晓答案）</span>`;
+      document.getElementById("scMainBtn").textContent = "揭晓救命快捷键";
+      scRevealed = false;
+    }
+
+    function stepShortcut() {
+      const item = SHORTCUT_QUIZ[scIndex];
+      if (!scRevealed) {
+        const html = item.keys.map((k, idx) =>
+          (idx > 0 ? `<span class="key-plus">+</span>` : "") + `<span class="keycap">${k}</span>`
+        ).join("");
+        document.getElementById("scAnswerArea").innerHTML = html;
+        document.getElementById("scHint").textContent = "✅ " + item.note;
+        document.getElementById("scMainBtn").textContent =
+          scIndex < SHORTCUT_QUIZ.length - 1 ? "下一道惨案题 →" : "重新从第 1 题开始";
+        scRevealed = true;
+        sfxWin();
+      } else {
+        scIndex = (scIndex + 1) % SHORTCUT_QUIZ.length;
+        renderShortcutQuestion();
+        sfxTick(false);
+      }
+    }
+
+    // 讲台空格键快捷控场（输入框聚焦时不触发）
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (currentMode === "bomb") toggleBomb();
+        else if (currentMode === "box") drawMysteryBox();
+        else if (currentMode === "shortcut") stepShortcut();
+      }
+    });
+
+    updateRemainBadge();
+    renderShortcutQuestion();
+  </script>
+</body>
+</html>
