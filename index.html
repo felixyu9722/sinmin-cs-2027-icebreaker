@@ -9,18 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-ink: #081221;
-      --bg-stage: #0e1e36;
+      --bg-ink: #07101f;
+      --bg-stage: #0d1c33;
       --bg-tint: #152947;
       --line: rgba(165, 196, 235, 0.18);
-      --text-main: #f3f7fc;
+      --text-main: #f4f8fd;
       --text-muted: #9eb3cf;
       --accent-cyan: #1AD1E5;
       --accent-amber: #FFB020;
       --accent-coral: #F43F5E;
       --accent-mint: #10B981;
 
-      --text-heading: 1.75rem;
+      --text-heading: 1.7rem;
       --text-body: 1.0625rem;
       --text-sm: 0.875rem;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -31,7 +31,7 @@
     body {
       font-family: "Plus Jakarta Sans", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
       font-variant-numeric: tabular-nums;
-      background: radial-gradient(1100px 620px at 50% -10%, #17335c 0%, var(--bg-ink) 68%);
+      background: radial-gradient(1200px 660px at 50% -10%, #17345e 0%, var(--bg-ink) 68%);
       color: var(--text-main);
       min-height: 100dvh;
       display: flex;
@@ -43,31 +43,31 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 80;
+      z-index: 90;
     }
 
-    /* Single-line compact top bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 28px;
+      gap: 14px;
+      padding: 13px 24px;
       border-bottom: 1px solid var(--line);
-      background: rgba(8, 18, 33, 0.84);
+      background: rgba(7, 16, 31, 0.86);
       backdrop-filter: blur(12px);
       flex-wrap: wrap;
+      position: relative;
+      z-index: 20;
     }
 
     .brand {
-      font-size: 1.3rem;
+      font-size: 1.22rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-main);
       white-space: nowrap;
     }
 
-    /* Connected segmented mode tabs */
     .mode-tabs {
       display: inline-flex;
       background: var(--bg-stage);
@@ -86,7 +86,7 @@
       font-family: inherit;
       font-size: var(--text-sm);
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 9px;
       cursor: pointer;
       transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
@@ -98,11 +98,11 @@
       color: #061320;
     }
 
-    /* Team scoreboard + utility controls */
     .hud-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .score-strip {
@@ -159,33 +159,35 @@
       font-family: inherit;
       font-size: var(--text-sm);
       font-weight: 600;
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
       cursor: pointer;
-      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
     .util-btn:hover { color: var(--text-main); border-color: var(--accent-cyan); }
+    .util-btn.reset-all:hover { color: #fecdd3; border-color: var(--accent-coral); background: rgba(244, 63, 94, 0.14); }
 
-    /* Main interactive stage */
     main {
       flex: 1;
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 24px 36px;
+      padding: 26px 24px 36px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      position: relative;
+      z-index: 10;
     }
 
     .panel { display: none; }
     .panel.active { display: block; }
 
     .stage-surface {
-      background: linear-gradient(180deg, rgba(21, 41, 71, 0.72) 0%, rgba(14, 30, 54, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(21, 41, 71, 0.72) 0%, rgba(13, 28, 51, 0.93) 100%);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 36px 40px;
+      padding: 34px 38px;
       position: relative;
     }
 
@@ -194,7 +196,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 20px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
@@ -211,30 +213,28 @@
       color: var(--text-muted);
     }
 
-    /* Big projector prompt display */
     .arena-center {
       text-align: center;
-      padding: 36px 12px 28px;
+      padding: 30px 12px 22px;
     }
 
     .display-topic {
-      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      font-size: clamp(1.85rem, 3.8vw, 3rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.18;
-      margin: 18px auto;
-      max-width: 22ch;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      margin: 14px auto;
+      max-width: 26ch;
     }
 
     .sub-copy {
       font-size: var(--text-body);
       color: var(--text-muted);
-      max-width: 60ch;
+      max-width: 62ch;
       margin: 0 auto;
       line-height: 1.6;
     }
 
-    /* Primary action CTA */
     .cta-primary {
       appearance: none;
       border: none;
@@ -243,51 +243,88 @@
       font-family: inherit;
       font-size: var(--text-body);
       font-weight: 800;
-      padding: 15px 34px;
+      padding: 14px 32px;
       border-radius: 14px;
       cursor: pointer;
       transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
     .cta-primary:hover {
       transform: translateY(-2px);
-      background: #3be0f2;
+      background: #3ee2f4;
     }
-    .cta-primary.danger {
-      background: var(--accent-coral);
-      color: #fff;
-    }
-    .cta-primary.amber {
-      background: var(--accent-amber);
-      color: #1a1002;
+    .cta-primary.danger { background: var(--accent-coral); color: #fff; }
+    .cta-primary.danger:hover { background: #fb5673; }
+    .cta-primary.amber { background: var(--accent-amber); color: #1a1002; }
+    .cta-primary.amber:hover { background: #ffc048; }
+
+    /* Alliance first screen */
+    .alliance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      margin-top: 24px;
     }
 
-    /* Bomb visual core */
+    .alliance-pane {
+      padding: 26px;
+      border-radius: 18px;
+      background: rgba(7, 16, 31, 0.58);
+      border-top: 4px solid var(--accent-amber);
+    }
+    .alliance-pane.delta { border-top-color: var(--accent-cyan); }
+
+    .greek-mark {
+      font-size: 2.9rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+      color: var(--accent-amber);
+    }
+    .alliance-pane.delta .greek-mark { color: var(--accent-cyan); }
+
+    .alliance-body {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .rule-banner {
+      margin-top: 24px;
+      padding: 18px 22px;
+      background: rgba(26, 209, 229, 0.09);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: 12px;
+      font-size: var(--text-body);
+      line-height: 1.65;
+    }
+
+    /* Bomb visual */
     .bomb-core {
-      width: 148px;
-      height: 148px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
-      margin: 0 auto 20px;
+      margin: 0 auto 16px;
       display: grid;
       place-items: center;
-      font-size: 4.2rem;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.24) 0%, rgba(14, 30, 54, 0.9) 72%);
+      font-size: 4rem;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.24) 0%, rgba(13, 28, 51, 0.9) 72%);
       border: 3px solid rgba(244, 63, 94, 0.45);
       transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
     }
 
     .bomb-core.ticking {
       border-color: var(--accent-coral);
-      animation: pulseBomb 0.55s infinite alternate var(--ease-out);
+      animation: pulseBomb 0.52s infinite alternate var(--ease-out);
     }
 
     .bomb-core.exploded {
-      background: radial-gradient(circle, rgba(255, 176, 32, 0.45) 0%, rgba(244, 63, 94, 0.25) 75%);
+      background: radial-gradient(circle, rgba(255, 176, 32, 0.46) 0%, rgba(244, 63, 94, 0.25) 75%);
       border-color: var(--accent-amber);
       transform: scale(1.12);
     }
 
     @keyframes pulseBomb {
-      from { transform: scale(0.96); }
+      from { transform: scale(0.95); }
       to { transform: scale(1.07); }
     }
 
@@ -302,8 +339,8 @@
     .shake { animation: screenShake 420ms var(--ease-out); }
 
     .penalty-box {
-      margin: 22px auto 0;
-      padding: 18px 24px;
+      margin: 20px auto 0;
+      padding: 16px 22px;
       max-width: 58ch;
       background: rgba(244, 63, 94, 0.14);
       border-left: 4px solid var(--accent-coral);
@@ -314,15 +351,21 @@
     }
     .penalty-box.show { display: block; }
 
-    /* Controls bar below arena */
     .control-strip {
-      margin-top: 26px;
-      padding-top: 20px;
+      margin-top: 24px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .strip-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -346,40 +389,40 @@
     }
     select:focus, input:focus, textarea:focus { border-color: var(--accent-cyan); }
 
-    /* Mode 2: Mystery Box layout */
+    /* Mode 2: Mystery Box */
     .split-workspace {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
-      gap: 32px;
-      padding-top: 24px;
+      gap: 30px;
+      padding-top: 22px;
       align-items: start;
     }
 
     .slot-winner {
-      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-size: clamp(2.3rem, 4.8vw, 3.8rem);
       font-weight: 800;
       color: var(--accent-amber);
       letter-spacing: -0.03em;
       min-height: 1.3em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .question-sheet {
-      background: rgba(8, 18, 33, 0.65);
+      background: rgba(7, 16, 31, 0.65);
       border-top: 2px solid var(--accent-cyan);
       border-radius: 14px;
-      padding: 22px 24px;
-      margin: 16px 0 24px;
+      padding: 20px 22px;
+      margin: 14px 0 22px;
       font-size: var(--text-body);
       line-height: 1.6;
-      min-height: 96px;
+      min-height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .config-pane {
-      background: rgba(8, 18, 33, 0.52);
+      background: rgba(7, 16, 31, 0.52);
       border-radius: 16px;
       padding: 20px;
       display: flex;
@@ -415,7 +458,7 @@
 
     textarea {
       width: 100%;
-      min-height: 130px;
+      min-height: 125px;
       resize: vertical;
       line-height: 1.5;
     }
@@ -426,17 +469,17 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin: 24px 0 14px;
+      margin: 22px 0 14px;
       flex-wrap: wrap;
-      min-height: 76px;
+      min-height: 74px;
     }
 
     .keycap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 74px;
-      padding: 14px 20px;
+      min-width: 72px;
+      padding: 13px 20px;
       background: var(--bg-ink);
       border: 2px solid var(--accent-cyan);
       border-bottom-width: 6px;
@@ -458,7 +501,7 @@
       gap: 12px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .text-action {
@@ -469,7 +512,7 @@
       font-family: inherit;
       font-size: var(--text-sm);
       font-weight: 700;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 10px;
       cursor: pointer;
       transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
@@ -481,55 +524,50 @@
     .text-action.omega-win { border-color: var(--accent-amber); color: var(--accent-amber); }
     .text-action.delta-win { border-color: var(--accent-cyan); color: var(--accent-cyan); }
 
-    /* Mode 4: Omega & Delta self-grouping guidance */
-    .alliance-grid {
+    /* Mode 4: Tech Trivia & Latest AI News */
+    .trivia-options {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin-top: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 880px;
+      margin: 22px auto 18px;
     }
 
-    .alliance-pane {
-      padding: 28px;
-      border-radius: 18px;
-      background: rgba(8, 18, 33, 0.58);
-      border-top: 4px solid var(--accent-amber);
-    }
-    .alliance-pane.delta {
-      border-top-color: var(--accent-cyan);
-    }
-
-    .greek-mark {
-      font-size: 3.2rem;
-      font-weight: 800;
-      line-height: 1;
-      margin-bottom: 12px;
-      color: var(--accent-amber);
-    }
-    .alliance-pane.delta .greek-mark { color: var(--accent-cyan); }
-
-    .alliance-body {
+    .trivia-choice {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(7, 16, 31, 0.68);
+      color: var(--text-main);
+      font-family: inherit;
       font-size: var(--text-body);
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin-top: 10px;
+      font-weight: 700;
+      padding: 18px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.45;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .trivia-choice:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+    .trivia-choice.correct {
+      border-color: var(--accent-mint);
+      background: rgba(16, 185, 129, 0.22);
+      color: #d1fae5;
+    }
+    .trivia-choice.wrong {
+      border-color: var(--accent-coral);
+      background: rgba(244, 63, 94, 0.16);
+      color: #fecdd3;
     }
 
-    .rule-banner {
-      margin-top: 26px;
-      padding: 20px 24px;
-      background: rgba(26, 209, 229, 0.09);
-      border-left: 4px solid var(--accent-cyan);
-      border-radius: 12px;
-      font-size: var(--text-body);
-      line-height: 1.65;
-    }
-
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .topbar { padding: 12px 16px; }
       main { padding: 18px 14px 28px; }
-      .stage-surface { padding: 24px 18px; }
-      .split-workspace, .alliance-grid { grid-template-columns: 1fr; }
+      .stage-surface { padding: 22px 16px; }
+      .split-workspace, .alliance-grid, .trivia-options { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -547,11 +585,12 @@
   <header class="topbar">
     <div class="brand">⚡ 2027 电脑资讯社 · 极客破冰大作战</div>
 
-    <nav class="mode-tabs" role="tablist" aria-label="破冰游戏切换">
-      <button class="mode-tab" role="tab" aria-selected="true" onclick="switchMode('bomb', this)">💣 科技传炸弹</button>
-      <button class="mode-tab" role="tab" aria-selected="false" onclick="switchMode('box', this)">🎲 极客盲盒抽签</button>
-      <button class="mode-tab" role="tab" aria-selected="false" onclick="switchMode('shortcut', this)">⌨️ 救命快捷键抢答</button>
-      <button class="mode-tab" role="tab" aria-selected="false" onclick="switchMode('groups', this)">⚡ Ω / Δ 分组指引</button>
+    <nav class="mode-tabs" role="tablist" aria-label="破冰环节切换">
+      <button class="mode-tab" role="tab" data-mode="groups" aria-selected="true" onclick="switchMode('groups', this)">⚡ Ω / Δ 先分队</button>
+      <button class="mode-tab" role="tab" data-mode="bomb" aria-selected="false" onclick="switchMode('bomb', this)">💣 科技传炸弹</button>
+      <button class="mode-tab" role="tab" data-mode="box" aria-selected="false" onclick="switchMode('box', this)">🎲 极客盲盒抽签</button>
+      <button class="mode-tab" role="tab" data-mode="shortcut" aria-selected="false" onclick="switchMode('shortcut', this)">⌨️ 救命快捷键</button>
+      <button class="mode-tab" role="tab" data-mode="trivia" aria-selected="false" onclick="switchMode('trivia', this)">🧠 电脑与新科技快答</button>
     </nav>
 
     <div class="hud-right">
@@ -569,28 +608,60 @@
           <button class="step-btn" onclick="addScore('delta', 1)" aria-label="Delta 加分">+</button>
         </div>
       </div>
+      <button class="util-btn reset-all" onclick="resetAllGames()" title="重置比分与所有游戏进度">↺ 重置全场</button>
       <button id="muteBtn" class="util-btn" onclick="toggleMute()">🔊 音效开</button>
       <button class="util-btn" onclick="toggleFull()">⛶ 全屏</button>
     </div>
   </header>
 
   <main>
-    <!-- MODE 1: TECH BOMB -->
-    <section id="panel-bomb" class="panel active" role="tabpanel">
+    <!-- STEP 0 (DEFAULT OPEN): OMEGA & DELTA SELF-GROUPING -->
+    <section id="panel-groups" class="panel active" role="tabpanel">
+      <div class="stage-surface">
+        <div class="stage-header">
+          <h1>第一步：先自由结盟加入 Omega (Ω) 或 Delta (Δ)！</h1>
+          <span class="hint-line">分好两队坐定后，马上开启破冰对抗赛</span>
+        </div>
+
+        <div class="alliance-grid">
+          <div class="alliance-pane">
+            <div class="greek-mark">Ω · Omega</div>
+            <p class="alliance-body">象征稳固的底层力量与系统驱动力（Power the System）。无论你是零基础新生还是有经验的旧生，只要愿意动手探索、稳扎稳打做出实用作品，欢迎加入 Omega 战队！</p>
+          </div>
+
+          <div class="alliance-pane delta">
+            <div class="greek-mark">Δ · Delta</div>
+            <p class="alliance-body">象征变化、突破与创造改变的行动力（Create the Change）。喜欢尝试新点子、用 AI 与创意工具把想法变成现实，欢迎与伙伴一起结盟加入 Delta 战队！</p>
+          </div>
+        </div>
+
+        <div class="rule-banner">
+          <strong>分组规则说明：</strong>本年度社团实行双组协作制，<strong>无需电脑随机分配，也不设任何技能门槛</strong>。现在请同学们自行寻找伙伴并选择加入 <strong>Omega (Ω)</strong> 或 <strong>Delta (Δ)</strong>（保持两队总人数大致均衡，鼓励高年级带低年级），分队坐好后即刻开赛！
+        </div>
+
+        <div class="control-strip">
+          <button class="text-action" onclick="launchGrandFireworks()">🎆 鸣放盛大庆典烟火</button>
+          <button class="cta-primary" onclick="goToFirstGame()">两队集结完毕，开始破冰游戏 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME 1: TECH BOMB -->
+    <section id="panel-bomb" class="panel" role="tabpanel">
       <div id="bombStage" class="stage-surface">
         <div class="stage-header">
-          <h1>科技传炸弹：快答大逃杀</h1>
-          <span class="hint-line">按空格键（Space）即可启动或换下一题</span>
+          <h2>科技传炸弹：5 秒快答大逃杀</h2>
+          <span id="bombProgress" class="hint-line">题库共 22 题 · 按空格键（Space）即可启动</span>
         </div>
 
         <div class="arena-center">
           <div id="bombIcon" class="bomb-core">💣</div>
           <div id="bombTopic" class="display-topic">点击下方按钮引爆第一轮话题</div>
-          <p id="bombSub" class="sub-copy">全班按座位接龙或传物品，每人说出一个不重复的答案才能传给下一位，炸弹随时引爆！</p>
+          <p id="bombSub" class="sub-copy">两队轮流或全班接龙传递，每人说出一个不重复的答案才能传给下一位，炸弹随时引爆！</p>
 
           <div id="bombPenalty" class="penalty-box"></div>
 
-          <div style="margin-top: 28px;">
+          <div style="margin-top: 24px;">
             <button id="bombActionBtn" class="cta-primary danger" onclick="toggleBomb()">引爆倒计时</button>
           </div>
         </div>
@@ -604,27 +675,30 @@
               <option value="18-28">长龙接力版（18 至 28 秒）</option>
             </select>
           </label>
-          <button class="text-action" onclick="nextBombTopicOnly()">仅更换话题</button>
+          <div class="strip-actions">
+            <button class="text-action" onclick="nextBombTopicOnly()">换一题</button>
+            <button class="text-action" onclick="resetBombGame()">↺ 重置本局</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MODE 2: MYSTERY BOX -->
+    <!-- GAME 2: MYSTERY BOX -->
     <section id="panel-box" class="panel" role="tabpanel">
       <div class="stage-surface">
         <div class="stage-header">
           <h2>极客盲盒抽签与趣味快问快答</h2>
-          <span class="hint-line">支持无名单直接抽座号，或贴入全班姓名</span>
+          <span class="hint-line">内置 22 道零尴尬趣味题 · 支持免名单座号或贴入姓名</span>
         </div>
 
         <div class="split-workspace">
-          <div class="arena-center" style="padding-top: 12px;">
+          <div class="arena-center" style="padding-top: 8px;">
             <div id="boxWinner" class="slot-winner">等待开启盲盒</div>
             <div id="boxQuestion" class="question-sheet">抽中幸运同学后，这里会同步翻开一张零尴尬趣味快问快答卡！</div>
             <button id="boxDrawBtn" class="cta-primary amber" onclick="drawMysteryBox()">开启极客盲盒</button>
             <div class="award-bar">
               <button class="text-action" onclick="shuffleBoxQuestion()">换一道趣味题</button>
-              <button class="text-action" onclick="resetDrawnPool()">重置已抽记录</button>
+              <button class="text-action" onclick="resetBoxGame()">↺ 重置本局盲盒</button>
             </div>
           </div>
 
@@ -654,61 +728,70 @@
       </div>
     </section>
 
-    <!-- MODE 3: SHORTCUT BLITZ -->
+    <!-- GAME 3: SHORTCUT BLITZ -->
     <section id="panel-shortcut" class="panel" role="tabpanel">
       <div class="stage-surface">
         <div class="stage-header">
           <h2>救命快捷键闪电抢答</h2>
-          <span id="scProgress" class="hint-line">第 1 / 12 题</span>
+          <span id="scProgress" class="hint-line">第 1 / 20 题</span>
         </div>
 
         <div class="arena-center">
-          <div id="scScenario" class="display-topic">惨案现场加载中...</div>
-          <p id="scHint" class="sub-copy">看哪一组先喊出正确的 Windows 救命快捷键！</p>
+          <div id="scScenario" class="display-topic">题目加载中...</div>
+          <p id="scHint" class="sub-copy">Omega (Ω) 与 Delta (Δ) 看谁先喊出正确的快捷键！</p>
 
           <div id="scAnswerArea" class="keycap-row">
-            <span class="hint-line">（抢答后点击下方按钮揭晓立体键帽）</span>
+            <span class="hint-line">（抢答后按空格键或点击下方按钮揭晓立体键帽）</span>
           </div>
 
-          <div style="margin-top: 20px;">
+          <div style="margin-top: 18px;">
             <button id="scMainBtn" class="cta-primary" onclick="stepShortcut()">揭晓救命快捷键</button>
           </div>
 
           <div class="award-bar">
-            <button class="text-action omega-win" onclick="awardTeam('omega')">🏆 Ω 组抢答正确 +1</button>
-            <button class="text-action delta-win" onclick="awardTeam('delta')">🏆 Δ 组抢答正确 +1</button>
+            <button class="text-action omega-win" onclick="awardTeam('omega')">🎆 Ω 组抢答正确 +1</button>
+            <button class="text-action delta-win" onclick="awardTeam('delta')">🎆 Δ 组抢答正确 +1</button>
           </div>
+        </div>
+
+        <div class="control-strip">
+          <span class="hint-line">按空格键（Space）可快速揭晓答案或切下一题</span>
+          <button class="text-action" onclick="resetShortcutGame()">↺ 重置回第 1 题</button>
         </div>
       </div>
     </section>
 
-    <!-- MODE 4: OMEGA & DELTA SELF-GROUPING STATEMENT -->
-    <section id="panel-groups" class="panel" role="tabpanel">
+    <!-- GAME 4 (NEW): COMPUTER COMMON SENSE & LATEST TECH TRIVIA -->
+    <section id="panel-trivia" class="panel" role="tabpanel">
       <div class="stage-surface">
         <div class="stage-header">
-          <h2>2027 双组自由结盟：Omega (Ω) 与 Delta (Δ)</h2>
-          <span class="hint-line">From User to Creator · Learn · Build · Ship</span>
+          <h2>电脑常识与最新 AI 科技快答</h2>
+          <span id="trProgress" class="hint-line">第 1 / 20 题</span>
         </div>
 
-        <div class="alliance-grid">
-          <div class="alliance-pane">
-            <div class="greek-mark">Ω · Omega</div>
-            <p class="alliance-body">象征稳固的底层力量与系统驱动力。无论你是零基础新生还是有经验的旧生，只要愿意动手探索、稳扎稳打做出实用作品，欢迎加入 Omega！</p>
+        <div class="arena-center" style="padding-top: 18px;">
+          <div id="trQuestion" class="display-topic">题目加载中...</div>
+
+          <div id="trChoices" class="trivia-options"></div>
+
+          <p id="trExplain" class="sub-copy">两队举手抢答！可直接点击选项验真伪，或按下方按钮揭晓答案。</p>
+
+          <div style="margin-top: 20px;">
+            <button id="trMainBtn" class="cta-primary" onclick="stepTrivia()">揭晓正确答案</button>
           </div>
 
-          <div class="alliance-pane delta">
-            <div class="greek-mark">Δ · Delta</div>
-            <p class="alliance-body">象征变化、突破与创造改变的行动力。喜欢尝试新点子、用 AI 与创意工具把想法变成现实，欢迎与伙伴一起结盟加入 Delta！</p>
+          <div class="award-bar">
+            <button class="text-action omega-win" onclick="awardTeam('omega')">🎆 Ω 组答对 +1</button>
+            <button class="text-action delta-win" onclick="awardTeam('delta')">🎆 Δ 组答对 +1</button>
           </div>
-        </div>
-
-        <div class="rule-banner">
-          <strong>分组规则说明：</strong>本年度社团实行双组协作制，<strong>不设电脑自动随机分配，也不设技能门槛</strong>。破冰游戏结束后，请同学们自行寻找伙伴组建并选择加入 <strong>Omega (Ω)</strong> 或 <strong>Delta (Δ)</strong>（保持两组总人数大致均衡，鼓励高年级带低年级），选定后向老师与执委完成新学年名册登记！
         </div>
 
         <div class="control-strip">
-          <span class="hint-line">破冰比赛结束？点击右侧为今日获胜队伍喝彩！</span>
-          <button class="cta-primary" onclick="celebrateVictory()">🎉 鸣放破冰礼花</button>
+          <span class="hint-line">涵盖日常电脑常识、AI 新趋势与大马防骗必知热点</span>
+          <div class="strip-actions">
+            <button class="text-action" onclick="launchGrandFireworks()">🎆 胜利烟火秀</button>
+            <button class="text-action" onclick="resetTriviaGame()">↺ 重置回第 1 题</button>
+          </div>
         </div>
       </div>
     </section>
@@ -716,7 +799,7 @@
 
   <script>
     // =========================================================================
-    // 原生 Web Audio API 街机合成音效（免外部音频文件，离线与 GitHub Pages 秒响）
+    // 原生 Web Audio API 合成音效（含烟火升空与礼花绽放立体声效）
     // =========================================================================
     let audioCtx = null;
     let muted = false;
@@ -745,29 +828,53 @@
       osc.stop(audioCtx.currentTime + duration);
     }
 
-    function sfxTick(high = false) { playTone(high ? 980 : 660, "triangle", 0.07, 0.16); }
-    function sfxWin() {
-      playTone(523.25, "sine", 0.12, 0.18);
-      setTimeout(() => playTone(659.25, "sine", 0.12, 0.18), 90);
-      setTimeout(() => playTone(783.99, "sine", 0.24, 0.2), 180);
+    function sfxTick(high = false) { playTone(high ? 980 : 640, "triangle", 0.065, 0.15); }
+    function sfxWrong() {
+      playTone(220, "sawtooth", 0.16, 0.14);
+      setTimeout(() => playTone(165, "sawtooth", 0.22, 0.14), 110);
     }
-    function sfxBoom() {
+    function sfxWin() {
+      playTone(523.25, "sine", 0.11, 0.17);
+      setTimeout(() => playTone(659.25, "sine", 0.11, 0.17), 85);
+      setTimeout(() => playTone(783.99, "sine", 0.22, 0.19), 170);
+    }
+
+    function sfxFireworkLaunch() {
       if (muted) return;
       ensureAudio();
       if (!audioCtx) return;
-      const bufferSize = audioCtx.sampleRate * 0.55;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(260, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(760, audioCtx.currentTime + 0.32);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.34);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.35);
+    }
+
+    function sfxFireworkBurst(deep = false) {
+      if (muted) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const dur = deep ? 0.65 : 0.45;
+      const bufferSize = Math.floor(audioCtx.sampleRate * dur);
       const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.14));
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * (deep ? 0.16 : 0.11)));
       }
       const noise = audioCtx.createBufferSource();
       noise.buffer = buffer;
       const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(deep ? 360 : 680, audioCtx.currentTime);
+      filter.Q.setValueAtTime(0.8, audioCtx.currentTime);
       const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.42, audioCtx.currentTime);
+      gain.gain.setValueAtTime(deep ? 0.38 : 0.24, audioCtx.currentTime);
       noise.connect(filter);
       filter.connect(gain);
       gain.connect(audioCtx.destination);
@@ -788,11 +895,21 @@
     }
 
     // =========================================================================
-    // 彩带粒子特效（Canvas）
+    // 高细节美艳夜空礼花烟火引擎（升空彗星拖尾 + 双层牡丹菊花绽放 + 垂柳闪烁金星）
     // =========================================================================
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
-    let particles = [];
+    let rockets = [];
+    let sparks = [];
+    let fxAnimating = false;
+
+    const FIREWORK_PALETTES = [
+      { core: "#FFFBEB", main: "#FFB020", sub: "#FB7185", glitter: "#FDE68A" }, // 流金珊瑚
+      { core: "#ECFEFF", main: "#1AD1E5", sub: "#60A5FA", glitter: "#BAE6FD" }, // 冰青星蓝
+      { core: "#FFF1F2", main: "#F43F5E", sub: "#FBBF24", glitter: "#FECDD3" }, // 绯红金菊
+      { core: "#ECFDF5", main: "#10B981", sub: "#22D3EE", glitter: "#A7F3D0" }, // 翡翠极光
+      { core: "#FAF5FF", main: "#E879F9", sub: "#38BDF8", glitter: "#F5D0FE" }  // 霓虹星云
+    ];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -801,55 +918,269 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    function burstConfetti(colors = ["#1AD1E5", "#FFB020", "#10B981", "#F43F5E"]) {
-      for (let i = 0; i < 85; i++) {
-        particles.push({
-          x: canvas.width / 2,
-          y: canvas.height * 0.42,
-          vx: (Math.random() - 0.5) * 18,
-          vy: (Math.random() - 0.85) * 16,
-          size: 6 + Math.random() * 6,
-          color: colors[i % colors.length],
-          rot: Math.random() * Math.PI,
-          vr: (Math.random() - 0.5) * 0.25,
-          life: 1
+    function spawnRocket(targetX, targetY, palette) {
+      const startX = targetX + (Math.random() - 0.5) * 90;
+      const startY = canvas.height + 10;
+      const frames = 26 + Math.random() * 10;
+      rockets.push({
+        x: startX,
+        y: startY,
+        vx: (targetX - startX) / frames,
+        vy: (targetY - startY) / frames,
+        targetY,
+        trail: [],
+        palette: palette || FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)]
+      });
+      sfxFireworkLaunch();
+      startFxLoop();
+    }
+
+    function explodeShell(x, y, pal) {
+      sfxFireworkBurst(false);
+
+      // 中心闪光光晕核
+      sparks.push({
+        type: "flash",
+        x, y,
+        radius: 6,
+        maxRadius: 68,
+        alpha: 0.9,
+        color: pal.core
+      });
+
+      // 外层主菊花流光花瓣（带丝带长拖尾）
+      const outerCount = 68;
+      for (let i = 0; i < outerCount; i++) {
+        const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.06;
+        const speed = 4.6 + Math.random() * 3.8;
+        sparks.push({
+          type: "petal",
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.085,
+          drag: 0.968,
+          alpha: 1,
+          decay: 0.011 + Math.random() * 0.006,
+          width: 2.4 + Math.random() * 1.1,
+          color: i % 3 === 0 ? pal.sub : pal.main,
+          coreColor: pal.core,
+          trail: [],
+          maxTrail: 10,
+          twinkle: Math.random() < 0.45
         });
       }
-      if (particles.length <= 85) requestAnimationFrame(stepParticles);
-    }
 
-    function stepParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter(p => p.life > 0.02);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.36;
-        p.rot += p.vr;
-        p.life *= 0.975;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.globalAlpha = p.life;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-        ctx.restore();
+      // 内层璀璨双蕊牡丹环
+      const innerCount = 34;
+      for (let i = 0; i < innerCount; i++) {
+        const angle = (Math.PI * 2 * i) / innerCount;
+        const speed = 2.0 + Math.random() * 1.8;
+        sparks.push({
+          type: "petal",
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.065,
+          drag: 0.965,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.007,
+          width: 1.9,
+          color: pal.core,
+          coreColor: "#FFFFFF",
+          trail: [],
+          maxTrail: 7,
+          twinkle: false
+        });
       }
-      if (particles.length > 0) requestAnimationFrame(stepParticles);
+
+      // 细碎垂柳金粉星尘（慢速飘落高频闪烁）
+      const glitterCount = 38;
+      for (let i = 0; i < glitterCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.2 + Math.random() * 5.6;
+        sparks.push({
+          type: "glitter",
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.11,
+          drag: 0.94,
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.006,
+          size: 1.4 + Math.random() * 1.6,
+          color: pal.glitter,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function launchTeamFireworks(team) {
+      const pal = team === "omega" ? FIREWORK_PALETTES[0] : FIREWORK_PALETTES[1];
+      const w = canvas.width;
+      const h = canvas.height;
+      spawnRocket(w * 0.32, h * 0.28, pal);
+      setTimeout(() => spawnRocket(w * 0.68, h * 0.25, pal), 140);
+      setTimeout(() => spawnRocket(w * 0.5, h * 0.2, pal), 290);
+    }
+
+    function launchGrandFireworks() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const spots = [
+        [0.22, 0.28, 0],
+        [0.78, 0.27, 1],
+        [0.50, 0.20, 2],
+        [0.34, 0.22, 3],
+        [0.66, 0.23, 4],
+        [0.18, 0.34, 1],
+        [0.82, 0.32, 0],
+        [0.50, 0.17, 2]
+      ];
+      spots.forEach(([rx, ry, pIdx], idx) => {
+        setTimeout(() => {
+          spawnRocket(w * rx, h * ry, FIREWORK_PALETTES[pIdx % FIREWORK_PALETTES.length]);
+        }, idx * 190);
+      });
+    }
+
+    function startFxLoop() {
+      if (!fxAnimating) {
+        fxAnimating = true;
+        requestAnimationFrame(stepFireworks);
+      }
+    }
+
+    function stepFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+
+      // 更新升空火箭
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 8) r.trail.shift();
+        r.x += r.vx;
+        r.y += r.vy;
+
+        if (r.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(r.trail[0].x, r.trail[0].y);
+          for (let t = 1; t < r.trail.length; t++) ctx.lineTo(r.trail[t].x, r.trail[t].y);
+          ctx.strokeStyle = r.palette.main;
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+
+        if (r.y <= r.targetY) {
+          explodeShell(r.x, r.y, r.palette);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // 更新绽放礼花粒子
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        if (s.type === "flash") {
+          s.radius += (s.maxRadius - s.radius) * 0.28;
+          s.alpha -= 0.085;
+          if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+          const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.radius);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${s.alpha})`);
+          grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (s.type === "petal") {
+          s.trail.push({ x: s.x, y: s.y });
+          if (s.trail.length > s.maxTrail) s.trail.shift();
+          s.vx *= s.drag;
+          s.vy = s.vy * s.drag + s.gravity;
+          s.x += s.vx;
+          s.y += s.vy;
+          s.alpha -= s.decay;
+          if (s.alpha <= 0.02) { sparks.splice(i, 1); continue; }
+
+          const flicker = s.twinkle && s.alpha < 0.55 ? (0.45 + 0.55 * Math.abs(Math.sin(s.alpha * 35))) : 1;
+          const drawAlpha = Math.max(0, s.alpha * flicker);
+
+          if (s.trail.length > 1) {
+            for (let t = 1; t < s.trail.length; t++) {
+              const segRatio = t / s.trail.length;
+              ctx.beginPath();
+              ctx.moveTo(s.trail[t - 1].x, s.trail[t - 1].y);
+              ctx.lineTo(s.trail[t].x, s.trail[t].y);
+              ctx.strokeStyle = s.color;
+              ctx.globalAlpha = drawAlpha * segRatio * 0.85;
+              ctx.lineWidth = s.width * segRatio;
+              ctx.lineCap = "round";
+              ctx.stroke();
+            }
+          }
+
+          ctx.globalAlpha = drawAlpha;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.width * 0.72, 0, Math.PI * 2);
+          ctx.fillStyle = s.coreColor;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        } else if (s.type === "glitter") {
+          s.vx *= s.drag;
+          s.vy = s.vy * s.drag + s.gravity;
+          s.x += s.vx;
+          s.y += s.vy;
+          s.alpha -= s.decay;
+          s.phase += 0.38;
+          if (s.alpha <= 0.02) { sparks.splice(i, 1); continue; }
+          const twinkle = 0.25 + 0.75 * Math.max(0, Math.sin(s.phase));
+          ctx.globalAlpha = s.alpha * twinkle;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      ctx.restore();
+
+      if (rockets.length > 0 || sparks.length > 0) {
+        requestAnimationFrame(stepFireworks);
+      } else {
+        fxAnimating = false;
+      }
     }
 
     // =========================================================================
-    // 顶部导航与 Ω / Δ 计分板
+    // 顶部导航、计分板与全场一键 Reset
     // =========================================================================
-    let currentMode = "bomb";
+    let currentMode = "groups";
     const scores = { omega: 0, delta: 0 };
 
     function switchMode(mode, tabEl) {
       currentMode = mode;
       document.querySelectorAll(".mode-tab").forEach(b => b.setAttribute("aria-selected", "false"));
-      tabEl.setAttribute("aria-selected", "true");
+      if (tabEl) {
+        tabEl.setAttribute("aria-selected", "true");
+      } else {
+        const target = document.querySelector(`.mode-tab[data-mode="${mode}"]`);
+        if (target) target.setAttribute("aria-selected", "true");
+      }
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.getElementById("panel-" + mode).classList.add("active");
+    }
+
+    function goToFirstGame() {
+      launchGrandFireworks();
+      switchMode("bomb");
     }
 
     function addScore(team, delta) {
@@ -860,35 +1191,58 @@
 
     function awardTeam(team) {
       addScore(team, 1);
-      burstConfetti(team === "omega" ? ["#FFB020", "#FDE68A"] : ["#1AD1E5", "#A5F3FC"]);
+      launchTeamFireworks(team);
     }
 
-    function celebrateVictory() {
-      sfxWin();
-      burstConfetti();
+    function resetAllGames() {
+      scores.omega = 0;
+      scores.delta = 0;
+      document.getElementById("scoreOmega").textContent = "0";
+      document.getElementById("scoreDelta").textContent = "0";
+      resetBombGame();
+      resetBoxGame();
+      resetShortcutGame();
+      resetTriviaGame();
+      sfxTick(true);
     }
 
     // =========================================================================
-    // 模式 1：💣 科技传炸弹（5 秒快答大逃杀）
+    // 游戏 1：💣 科技传炸弹（扩充至 22 道简单零门槛题目）
     // =========================================================================
     const BOMB_TOPICS = [
       "说出一个你手机里装的 App 名字！",
-      "说出一个电脑或手机品牌（如 Apple、ASUS）！",
-      "说出键盘上的任意一个按键名称！",
-      "说出一个能上网看视频或听歌的网站/平台！",
-      "说出一个你在学校认识的科目或社团名字！",
-      "说出一个你知道的 AI 工具或科技词（如 Gemini、Wi-Fi）！",
-      "说出一个电脑出故障时的常见症状（如蓝屏、断网）！",
-      "说出一个电子游戏或手游的名字！",
-      "说出一种可以存文件的东西（如 U 盘、Google Drive）！",
-      "说出一样必须插电或充电才能用的电子产品！"
+      "说出一个手机或电脑品牌（如 Apple、ASUS、Samsung）！",
+      "说出键盘上的任意一个按键名称（如 Enter、Space）！",
+      "说出一个能看视频或听音乐的网站或 App！",
+      "说出一个社交或聊天软件的名字（如 WhatsApp、IG）！",
+      "说出一个你在新民独中上的科目名称！",
+      "说出一个你知道的 AI 工具名字（如 Gemini、ChatGPT）！",
+      "说出一样连接电脑使用的配件（如鼠标、耳机、U 盘）！",
+      "说出一个电脑或手机没电、出故障时的常见症状！",
+      "说出一个你玩过或听过的电子游戏名字！",
+      "说出一种可以保存或传送照片的方法！",
+      "说出一样教室或电脑室里看得见的电器设备！",
+      "说出一个网购或点外卖的平台名字（如 Shopee、Grab）！",
+      "说出一个浏览器或搜索引擎的名字（如 Chrome、Google）！",
+      "说出一个手机每天都会用到的基础功能（如闹钟、手电筒）！",
+      "说出一个跟网络有关的词（如 Wi-Fi、5G、蓝牙、热点）！",
+      "说出一个做功课或做报告会用到的软件（如 Word、Canva）！",
+      "说出一个常见的文件格式后缀（如 .jpg、.mp4、.pdf）！",
+      "说出一个手机拍照或修图时会用到的词（如滤镜、自拍）！",
+      "说出一个设置密码时绝对不能用的超弱密码（如 123456）！",
+      "说出一样智能穿戴或智能家居设备（如智能手表、扫地机）！",
+      "说出一个你平时最常刷的 YouTube 频道或内容类型！"
     ];
 
     const BOMB_PENALTIES = [
-      "🎤 幸运中奖！请大声报出你的【姓名 + 班级】，并分享你手机里最常打开的 1 个 App！",
-      "⚡ 幸运中奖！请报出你的【姓名 + 班级】，并说说今年在电脑资讯社你最想做出什么酷东西！",
-      "🧋 幸运中奖！请报出你的【姓名 + 班级】，并揭晓：如果断网一天，你会干嘛消磨时间？",
-      "🎮 幸运中奖！请报出你的【姓名 + 班级】，并用 3 个词形容你自己的性格！"
+      "🎤 幸运中奖！请大声报出你的【姓名 + 班级 + Ω/Δ 队名】，并分享你手机里最常打开的 1 个 App！",
+      "⚡ 幸运中奖！请报出你的【姓名 + 班级】，并说说今年在电脑资讯社你最想学会什么酷技能！",
+      "🧋 幸运中奖！请报出你的【姓名 + 班级】，并揭晓：如果断网一天，你会做什么消磨时间？",
+      "🎮 幸运中奖！请报出你的【姓名 + 班级】，并用 3 个词形容你自己的性格！",
+      "🌟 幸运中奖！请报出你的【姓名 + 班级】，并向你同队的 Ω 或 Δ 队友比个耶加油！",
+      "🎧 幸运中奖！请报出你的【姓名 + 班级】，并分享一首你最近单曲循环的歌或爱看的电影！",
+      "🍕 幸运中奖！请报出你的【姓名 + 班级】，并推荐一样你在亚罗士打最爱吃的美食！",
+      "🚀 幸运中奖！请报出你的【姓名 + 班级】，并选一位现场队友跟你击掌认识一下！"
     ];
 
     let bombRunning = false;
@@ -899,11 +1253,26 @@
     function pickNextBombTopic() {
       bombTopicIdx = (bombTopicIdx + 1) % BOMB_TOPICS.length;
       document.getElementById("bombTopic").textContent = BOMB_TOPICS[bombTopicIdx];
+      document.getElementById("bombProgress").textContent = `话题 ${bombTopicIdx + 1} / ${BOMB_TOPICS.length} · 按空格键（Space）即可启动`;
     }
 
     function nextBombTopicOnly() {
       pickNextBombTopic();
       sfxTick(false);
+    }
+
+    function resetBombGame() {
+      bombRunning = false;
+      clearTimeout(bombTickTimeout);
+      bombTopicIdx = -1;
+      const icon = document.getElementById("bombIcon");
+      icon.textContent = "💣";
+      icon.className = "bomb-core";
+      document.getElementById("bombTopic").textContent = "点击下方按钮引爆第一轮话题";
+      document.getElementById("bombSub").textContent = "两队轮流或全班接龙传递，每人说出一个不重复的答案才能传给下一位，炸弹随时引爆！";
+      document.getElementById("bombPenalty").classList.remove("show");
+      document.getElementById("bombActionBtn").textContent = "引爆倒计时";
+      document.getElementById("bombProgress").textContent = `题库共 ${BOMB_TOPICS.length} 题 · 按空格键（Space）即可启动`;
     }
 
     function toggleBomb() {
@@ -936,7 +1305,7 @@
       }
       const progress = 1 - remain / totalMs;
       sfxTick(progress > 0.72);
-      const nextDelay = Math.max(110, 620 - progress * 510);
+      const nextDelay = Math.max(105, 600 - progress * 495);
       bombTickTimeout = setTimeout(() => scheduleBombTick(totalMs), nextDelay);
     }
 
@@ -951,7 +1320,7 @@
     function explodeBomb() {
       bombRunning = false;
       clearTimeout(bombTickTimeout);
-      sfxBoom();
+      sfxFireworkBurst(true);
 
       const stage = document.getElementById("bombStage");
       stage.classList.remove("shake");
@@ -961,7 +1330,7 @@
       const icon = document.getElementById("bombIcon");
       icon.textContent = "💥";
       icon.className = "bomb-core exploded";
-      document.getElementById("bombSub").textContent = "时间到！炸弹在谁手上？请大家掌声欢迎！";
+      document.getElementById("bombSub").textContent = "时间到！炸弹在谁手上？全场掌声欢迎！";
 
       const pen = BOMB_PENALTIES[Math.floor(Math.random() * BOMB_PENALTIES.length)];
       const penBox = document.getElementById("bombPenalty");
@@ -969,23 +1338,35 @@
       penBox.classList.add("show");
 
       document.getElementById("bombActionBtn").textContent = "下一轮传炸弹";
-      burstConfetti(["#F43F5E", "#FFB020"]);
+      explodeShell(canvas.width * 0.5, canvas.height * 0.36, FIREWORK_PALETTES[2]);
     }
 
     // =========================================================================
-    // 模式 2：🎲 极客盲盒抽签 + 趣味快问快答
+    // 游戏 2：🎲 极客盲盒抽签（扩充至 22 道简单趣味题）
     // =========================================================================
     const ICEBREAKER_QUESTIONS = [
       "如果明天全世界断网 24 小时，你觉得自己最难熬的一件事是什么？",
-      "如果能给自己的大脑加装一个外挂：你选「过目不忘无限硬盘」还是「1 秒算完数学题的超强 CPU」？",
-      "说出你手机或电脑里最舍不得卸载的 1 个软件/游戏，为什么？",
-      "你以前有没有干过什么搞笑的“电脑翻车事件”（比如忘存文件、误删东西）？",
-      "如果让 AI 帮你完成一件日常琐事（不准说抄作业！），你最希望它帮你干嘛？",
-      "今年在电脑资讯社，你最期待学会做海报、上线个人网站、还是自己做实用小工具？",
-      "分享一个你平时最常看的 YouTube 频道或最喜欢的兴趣爱好！",
+      "如果能给大脑加装一个外挂：你选「过目不忘无限硬盘」还是「1 秒算完数学题的超强 CPU」？",
+      "说出你手机里最舍不得卸载的 1 个 App，为什么？",
+      "你以前有没有遇过什么搞笑的“电脑/手机手滑事件”（比如发错群、忘保存）？",
+      "如果让 AI 帮你完成一件日常小事（不准说抄作业！），你最希望它帮你做什么？",
+      "今年在电脑资讯社，你最期待做海报、上线个人网站、还是做实用电脑小工具？",
+      "分享一个你平时最爱看的 YouTube 频道或最喜欢的课外兴趣！",
       "如果用一种食物或饮料形容你今天的开学心情，会是什么？",
-      "你是“桌面干干净净强迫症”，还是“桌面塞满 100 个图标依然找得到”派？",
-      "如果给你 RM 3,000 升级装备，你会买台式电脑、平板、还是手机？"
+      "你的手机或电脑桌面是“干干净净强迫症”，还是“塞满图标依然找得到”派？",
+      "如果送你 RM 3,000 升级数码装备，你会买台式电脑、平板、还是新手机？",
+      "你打字习惯用拼音、仓颉、手写、还是语音输入？平时打字快吗？",
+      "睡觉前放下手机前的最后 5 分钟，你通常在刷什么？",
+      "如果可以穿越进一款游戏或电影世界里待一天，你想去哪一部？",
+      "你觉得未来 10 年后，学校上课会变成什么神奇的样子？",
+      "手机电量掉到百分之几的时候，你会开始感到焦虑找充电器？",
+      "买新手机或电脑时，你最看重颜值外观、拍照清晰、还是打游戏不卡？",
+      "分享一个你觉得超级好用、想安利给全班同学的小网站或手机功能！",
+      "如果让你设计一个学校专用的小软件，你想解决校园里的什么烦恼？",
+      "你平时拍照是“拍一张就收工”派，还是“连拍二十张挑一张”派？",
+      "遇到电脑卡住不动时，你的第一反应是耐心等待、狂按鼠标、还是直接重启？",
+      "如果你拥有一个机器人管家，你最想让它每天早上怎么叫你起床？",
+      "用一个 Emoji 表情形容你刚刚加入 Ω 或 Δ 战队的心情！"
     ];
 
     let boxSource = "seat";
@@ -1021,6 +1402,15 @@
     function resetDrawnPool() {
       drawnSet.clear();
       updateRemainBadge();
+    }
+
+    function resetBoxGame() {
+      rollingBox = false;
+      drawnSet.clear();
+      updateRemainBadge();
+      document.getElementById("boxWinner").textContent = "等待开启盲盒";
+      document.getElementById("boxQuestion").textContent = "抽中幸运同学后，这里会同步翻开一张零尴尬趣味快问快答卡！";
+      sfxTick(true);
     }
 
     function shuffleBoxQuestion() {
@@ -1060,28 +1450,36 @@
           shuffleBoxQuestion();
           updateRemainBadge();
           sfxWin();
-          burstConfetti(["#FFB020", "#1AD1E5"]);
+          spawnRocket(canvas.width * 0.5, canvas.height * 0.25, FIREWORK_PALETTES[0]);
           rollingBox = false;
         }
       }, 65);
     }
 
     // =========================================================================
-    // 模式 3：⌨️ 救命快捷键闪电抢答（12 题）
+    // 游戏 3：⌨️ 救命快捷键闪电抢答（扩充至 20 题，由极简入门到超实用神技）
     // =========================================================================
     const SHORTCUT_QUIZ = [
+      { q: "想把选中的一段精彩文字「复制」下来，按哪两个键？", keys: ["Ctrl", "C"], note: "最基础必会：Copy 复制！" },
+      { q: "刚刚复制好的内容，想「粘贴」到报告里，按哪两个键？", keys: ["Ctrl", "V"], note: "与复制绝配：Paste 粘贴！" },
+      { q: "写报告最怕突然断电！随手「保存文件」的保命快捷键是什么？", keys: ["Ctrl", "S"], note: "Save 保存，养成每写几段就按一次的好习惯！" },
       { q: "手滑把刚打完的 1000 字作文全删掉了，哪组快捷键一秒救回？", keys: ["Ctrl", "Z"], note: "后悔药神技：撤销上一步操作！" },
-      { q: "查资料时手滑把浏览器重要网页标签关掉了，怎么一秒复活它？", keys: ["Ctrl", "Shift", "T"], note: "自动恢复刚刚关闭的浏览器标签页！" },
-      { q: "想截取屏幕上一小块重点图贴进报告里，按什么呼叫系统截图？", keys: ["Win", "Shift", "S"], note: "Windows 11 原生自由框选截图工具！" },
-      { q: "某个软件彻底卡死点不动，怎么直接呼叫「任务管理器」强制结束它？", keys: ["Ctrl", "Shift", "Esc"], note: "比 Ctrl+Alt+Del 更快，一步直达任务管理器！" },
-      { q: "桌面开了十几个乱七八糟的窗口，怎么一秒全部收起切回干净桌面？", keys: ["Win", "D"], note: "再按一次还能把刚才的窗口原样恢复！" },
-      { q: "联课中途去洗手间，怎么一秒锁住电脑屏幕防止同学恶作剧？", keys: ["Win", "L"], note: "安全好习惯：人离开座位随手锁屏！" },
-      { q: "在一篇 50 页的电脑讲义里想瞬间定位某个关键词，按什么？", keys: ["Ctrl", "F"], note: "Find 查找神技，网页、PDF、Word 全通用！" },
-      { q: "复制了好几段不同资料，怎么打开「剪贴板历史记录」找回前几次复制的内容？", keys: ["Win", "V"], note: "开启后可同时保留最近复制过的多条文字与截图！" },
-      { q: "不用鼠标去点叉叉，怎么快速关闭当前正在使用的整个软件窗口？", keys: ["Alt", "F4"], note: "老牌关窗快捷键（小心别在没保存时乱按！）" },
-      { q: "一边看 Gemini 提示词、一边写报告，怎么快速在两个软件窗口之间来回切换？", keys: ["Alt", "Tab"], note: "双手不离键盘极速切窗口！" },
-      { q: "想把一整页文字或文件夹里的所有照片一次性全部选中，按什么？", keys: ["Ctrl", "A"], note: "Select All 一键全选！" },
-      { q: "不用去开始菜单翻找，怎么直接打开 Windows「文件资源管理器」看 U 盘？", keys: ["Win", "E"], note: "一秒打开我的电脑 / 文件资源管理器！" }
+      { q: "想把整篇文章或文件夹里所有照片「一次性全部选中」，按什么？", keys: ["Ctrl", "A"], note: "Select All 一键全选！" },
+      { q: "想把这段文字从原位置「剪切」搬家到另一段，按什么？", keys: ["Ctrl", "X"], note: "像剪刀一样剪下来再粘贴！" },
+      { q: "网页卡住加载不出来，按键盘顶排哪一个键可以立刻「刷新网页」？", keys: ["F5"], note: "或者按 Ctrl + R 也能快速刷新浏览器！" },
+      { q: "在一篇 50 页的长资料里想一秒搜出某个关键词，按什么？", keys: ["Ctrl", "F"], note: "Find 查找神技，网页、PDF、Word 全通用！" },
+      { q: "查资料时手滑把重要浏览器网页关掉了，怎么一秒复活它？", keys: ["Ctrl", "Shift", "T"], note: "自动恢复刚刚关闭的浏览器标签页！" },
+      { q: "想截取屏幕上一小块重点画面贴进笔记，按什么呼叫系统截图？", keys: ["Win", "Shift", "S"], note: "Windows 11 自带自由框选截图神器！" },
+      { q: "桌面开了十几个乱七八糟的窗口，怎么一秒全部收起切回干净桌面？", keys: ["Win", "D"], note: "Desktop 桌面闪现，再按一次原样恢复！" },
+      { q: "联课中途离开座位去洗手间，怎么一秒锁住电脑防同学恶作剧？", keys: ["Win", "L"], note: "Lock 锁屏，优秀的数码安全习惯！" },
+      { q: "某个软件彻底卡死点不动，怎么一步直接叫出「任务管理器」关掉它？", keys: ["Ctrl", "Shift", "Esc"], note: "比 Ctrl+Alt+Del 更快一步直达任务管理器！" },
+      { q: "不用鼠标翻找，怎么一秒打开「文件资源管理器（我的电脑）」看 U 盘？", keys: ["Win", "E"], note: "Explorer 资源管理器一键直达！" },
+      { q: "想在电脑打字时弹出可爱的「Emoji 表情符号面板 😍」，按什么？", keys: ["Win", "."], note: "按住 Windows 键加句号，电脑打字也能发 Emoji！" },
+      { q: "一边看 Gemini 提示词、一边写作业，怎么在两个窗口之间极速切换？", keys: ["Alt", "Tab"], note: "双手不离键盘秒切软件窗口！" },
+      { q: "做好的资料想连接打印机「打印」或导出成 PDF，按什么？", keys: ["Ctrl", "P"], note: "Print 打印快捷键！" },
+      { q: "在浏览器里想立刻新建一个空白标签页查新东西，按什么？", keys: ["Ctrl", "T"], note: "New Tab 新建浏览器标签页！" },
+      { q: "网页上的字太小看不清，按住 Ctrl 再加哪个键可以立刻「放大画面」？", keys: ["Ctrl", "+"], note: "配 Ctrl + 减号缩小，Ctrl + 0 恢复默认大小！" },
+      { q: "复制了好几段不同内容，怎么呼出「剪贴板历史记录」找回前几次复制的字？", keys: ["Win", "V"], note: "比普通粘贴更强，能存最近几十条复制记录！" }
     ];
 
     let scIndex = 0;
@@ -1097,6 +1495,12 @@
       scRevealed = false;
     }
 
+    function resetShortcutGame() {
+      scIndex = 0;
+      renderShortcutQuestion();
+      sfxTick(true);
+    }
+
     function stepShortcut() {
       const item = SHORTCUT_QUIZ[scIndex];
       if (!scRevealed) {
@@ -1106,7 +1510,7 @@
         document.getElementById("scAnswerArea").innerHTML = html;
         document.getElementById("scHint").textContent = "✅ " + item.note;
         document.getElementById("scMainBtn").textContent =
-          scIndex < SHORTCUT_QUIZ.length - 1 ? "下一道惨案题 →" : "重新从第 1 题开始";
+          scIndex < SHORTCUT_QUIZ.length - 1 ? "下一题 →" : "回到第 1 题";
         scRevealed = true;
         sfxWin();
       } else {
@@ -1116,7 +1520,192 @@
       }
     }
 
-    // 讲台空格键快捷控场（输入框聚焦时不触发）
+    // =========================================================================
+    // 游戏 4（新增）：🧠 电脑常识与最新 AI 科技快答（20 道简单必知热点）
+    // =========================================================================
+    const TRIVIA_QUIZ = [
+      {
+        q: "Windows 里比 CMD 更强大的「PowerShell」，名字里的 Shell 是什么意思？",
+        opts: ["A. 能量电池（Power Cell）", "B. 操作系统外壳 / 指挥台", "C. 电脑机箱外壳"],
+        ans: 1,
+        note: "不是电池！Shell 指包裹在系统内核外的强力命令外壳。"
+      },
+      {
+        q: "AI 有时会“一本正经地编造不存在的假资料”，这种现象在科技界叫什么？",
+        opts: ["A. AI 幻觉（Hallucination）", "B. AI 发烧（Fever）", "C. AI 蓝屏（Crash）"],
+        ans: 0,
+        note: "因为 AI 本质是概率文字接龙，没看过的资料可能会瞎编，重要知识一定要核对原文！"
+      },
+      {
+        q: "想把整份课本 PDF 喂给 AI 复习，而且要求「只根据课本回答、绝不乱编并标出页码」，该用 Google 哪款免费神器？",
+        opts: ["A. Google Maps", "B. NotebookLM", "C. Google Translate"],
+        ans: 1,
+        note: "NotebookLM 专为精读你上传的资料而生，还能一键生成中文语音播客！"
+      },
+      {
+        q: "在马来西亚，WhatsApp 收到陌生人发来「免费领礼券.apk」安装包，该怎么做？",
+        opts: ["A. 赶紧安装领优惠", "B. 100% 是盗号木马，绝不安装！", "C. 转发给爸妈试试"],
+        ans: 1,
+        note: "大马最高发骗局！恶意 .apk 会偷走短信 OTP 验证码盗空银行户口。"
+      },
+      {
+        q: "在马来西亚如果不幸遇到网络诈骗刚转了钱，应该第一时间拨打哪个国家反诈热线拦截？",
+        opts: ["A. 997（NSRC）", "B. 888", "C. 100"],
+        ans: 0,
+        note: "记住 997（国家反诈骗应对中心 NSRC），黄金时间内有机会拦截资金！"
+      },
+      {
+        q: "买新电脑时，决定开机和打开软件「速度飞快」的核心硬盘应该认准哪一种？",
+        opts: ["A. 传统机械硬盘 HDD", "B. M.2 NVMe 固态硬盘（SSD）", "C. 软盘 Floppy"],
+        ans: 1,
+        note: "NVMe SSD 读写速度比老式机械硬盘快上十倍到几十倍！"
+      },
+      {
+        q: "Shopee 上一台 RM 2,999 的酷炫灯光整机只写着「Intel i7」却不敢写具体型号，最可能藏着什么坑？",
+        opts: ["A. 装的是十年前的老古董 i7", "B. 性能太强怕吓到你", "C. 店家打字太累"],
+        ans: 0,
+        note: "买电脑必看第几代！十年前的老 i7 性能甚至不如现代入门 i3。"
+      },
+      {
+        q: "目前新款 iPhone、安卓手机、iPad 和轻薄笔电都在统一使用的双面可插充电/数据接口叫什么？",
+        opts: ["A. USB Type-C", "B. VGA 接口", "C. 老式圆孔接口"],
+        ans: 0,
+        note: "USB-C 正反都能插，还能同时传输数据、视频与快充！"
+      },
+      {
+        q: "电脑参数里的「16GB RAM（内存）」主要负责什么作用？",
+        opts: ["A. 永久保存你的电影照片", "B. 相当于工作桌面，越大同时开越多软件越不卡", "C. 决定屏幕亮不亮"],
+        ans: 1,
+        note: "RAM 是临时工作台（断电清空），SSD 硬盘才是永久存文件的大书柜！"
+      },
+      {
+        q: "收到亲友视频电话说“出急事马上借钱”，但你怀疑可能是 AI Deepfake 换脸诈骗，最聪明的做法是？",
+        opts: ["A. 看着像本人就赶紧转钱", "B. 先挂断回拨原号码，并提问只有家人懂的「家庭暗号」", "C. 在视频里问他叫什么名字"],
+        ans: 1,
+        note: "名字生日网上都能查到，挂断回拨 + 家庭专属暗号一招破局！"
+      },
+      {
+        q: "为什么我们要给 Google 和 WhatsApp 开启「2FA（两步验证）」？",
+        opts: ["A. 让网速变快两倍", "B. 就算密码泄露，骗子没有你手机验证码也登不进去", "C. 可以免广告看视频"],
+        ans: 1,
+        note: "2FA 就像给账号加上第二把防盗锁，是防盗号最有效的一招！"
+      },
+      {
+        q: "程序员都在用的「GitHub Pages」可以帮我们免费做到什么超酷的事？",
+        opts: ["A. 免费托管并上线属于你自己的个人网站", "B. 免费送你一台实体电脑", "C. 自动帮你写完学校纸本作业"],
+        ans: 0,
+        note: "今年在电脑资讯社，你也会亲手用 Gemini + GitHub Pages 上线自己的个人主页！"
+      },
+      {
+        q: "制作一张好看的校园活动海报，怎样搭配 AI 生图与 Canva 最专业、不会出现中文乱码？",
+        opts: ["A. 让 AI 直接把整篇中文小字全画在图上", "B. Gemini 画无字高清底图，再用 Canva 排清晰中文字体", "C. 用小画家手写鼠标字"],
+        ans: 1,
+        note: "无字高清主视觉 + Canva 干净排版，正是今年视觉实作课的黄金公式！"
+      },
+      {
+        q: "在电脑中负责驱动 AI 大模型运算与大型 3D 游戏画面的核心芯片是？",
+        opts: ["A. GPU（图形处理器 / 显卡）", "B. 声卡", "C. 网卡"],
+        ans: 0,
+        note: "GPU 擅长成千上万个任务并行计算，所以既是游戏神器也是 AI 算力核心！"
+      },
+      {
+        q: "买台式电脑电源（PSU）时，经常看到的「80 PLUS 铜牌 / 金牌」认证代表什么？",
+        opts: ["A. 电源重量超过 80 公斤", "B. 转换效率达标、供电更稳定安全的正规电源认证", "C. 只能用 80 天"],
+        ans: 1,
+        note: "电源是电脑心脏，认准正规品牌 + 80 PLUS 认证，远离杂牌炸弹电源！"
+      },
+      {
+        q: "开启浏览器的「无痕模式（Incognito）」上网，下面哪件事是它真正做得到的？",
+        opts: ["A. 关闭窗口后不在本机留下浏览历史和登录 Cookie", "B. 让学校路由器或网络公司完全看不见你上什么网", "C. 自动免疫所有电脑病毒"],
+        ans: 0,
+        note: "无痕模式只防“下一位用这台公用电脑的人”偷看记录，并不能隐身于网络管理员！"
+      },
+      {
+        q: "检查下面两个网址，哪一个才是真正的马来西亚 Maybank 官方网站？",
+        opts: ["A. https://maybank2u.com.my.login-check.xyz", "B. https://www.maybank2u.com.my/", "C. http://maybank-free-bonus.top"],
+        ans: 1,
+        note: "看单斜杠 / 前面最后一段主域名！A 的真正域名其实是骗子的 login-check.xyz。"
+      },
+      {
+        q: "当你不知道该怎么给 Gemini 写提示词（Prompt）时，最省力聪明的一招是？",
+        opts: ["A. 关掉电脑放弃使用", "B. 直接对 AI 说：请先反问我 3 个问题，再帮我生成最佳提示词", "C. 随便打两个字让它猜"],
+        ans: 1,
+        note: "这就是今年第 1 堂实作课要教你的「反问索取术」，让 AI 教你用 AI！"
+      },
+      {
+        q: "网页网址开头带一把小锁的「HTTPS」比旧的「HTTP」多了那个 S，代表什么？",
+        opts: ["A. Secure（数据传输经过加密保护，防中途偷窥）", "B. Slow（网速比较慢）", "C. Super（超级贵）"],
+        ans: 0,
+        note: "输入密码或个人资料时，一定要确认网址是 HTTPS 加密连接！"
+      },
+      {
+        q: "在亚罗士打新民独中 2027 电脑资讯社，我们的核心学习口号「Learn · Build · Ship」里的 Ship 是什么意思？",
+        opts: ["A. 去海边坐船旅行", "B. 把亲手做出的作品真正发布、展示并分享出去！", "C. 只听课不动手"],
+        ans: 1,
+        note: "不只是听懂，而是亲手做出来并骄傲地展示出来（Ship It）！"
+      }
+    ];
+
+    let trIndex = 0;
+    let trRevealed = false;
+
+    function renderTriviaQuestion() {
+      const item = TRIVIA_QUIZ[trIndex];
+      document.getElementById("trProgress").textContent = `第 ${trIndex + 1} / ${TRIVIA_QUIZ.length} 题`;
+      document.getElementById("trQuestion").textContent = item.q;
+      document.getElementById("trExplain").textContent = "Omega (Ω) 与 Delta (Δ) 举手抢答！点击选项即可直接验真伪。";
+      document.getElementById("trMainBtn").textContent = "揭晓正确答案";
+      trRevealed = false;
+
+      const box = document.getElementById("trChoices");
+      box.innerHTML = item.opts.map((opt, idx) =>
+        `<button class="trivia-choice" onclick="pickTriviaOption(${idx}, this)">${opt}</button>`
+      ).join("");
+    }
+
+    function pickTriviaOption(idx, btnEl) {
+      if (trRevealed) return;
+      const item = TRIVIA_QUIZ[trIndex];
+      const buttons = document.querySelectorAll(".trivia-choice");
+      if (idx === item.ans) {
+        btnEl.classList.add("correct");
+        document.getElementById("trExplain").textContent = "✅ 答对了！" + item.note;
+        document.getElementById("trMainBtn").textContent =
+          trIndex < TRIVIA_QUIZ.length - 1 ? "下一题 →" : "回到第 1 题";
+        trRevealed = true;
+        sfxWin();
+        spawnRocket(canvas.width * 0.5, canvas.height * 0.24, FIREWORK_PALETTES[3]);
+      } else {
+        btnEl.classList.add("wrong");
+        document.getElementById("trExplain").textContent = "❌ 哎呀不对哦，换另一队补答试试看！";
+        sfxWrong();
+      }
+    }
+
+    function stepTrivia() {
+      const item = TRIVIA_QUIZ[trIndex];
+      if (!trRevealed) {
+        const buttons = document.querySelectorAll(".trivia-choice");
+        if (buttons[item.ans]) buttons[item.ans].classList.add("correct");
+        document.getElementById("trExplain").textContent = "💡 正确答案解析：" + item.note;
+        document.getElementById("trMainBtn").textContent =
+          trIndex < TRIVIA_QUIZ.length - 1 ? "下一题 →" : "回到第 1 题";
+        trRevealed = true;
+        sfxWin();
+      } else {
+        trIndex = (trIndex + 1) % TRIVIA_QUIZ.length;
+        renderTriviaQuestion();
+        sfxTick(false);
+      }
+    }
+
+    function resetTriviaGame() {
+      trIndex = 0;
+      renderTriviaQuestion();
+      sfxTick(true);
+    }
+
+    // 讲台空格键（Space）快捷控场
     window.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -1125,11 +1714,13 @@
         if (currentMode === "bomb") toggleBomb();
         else if (currentMode === "box") drawMysteryBox();
         else if (currentMode === "shortcut") stepShortcut();
+        else if (currentMode === "trivia") stepTrivia();
       }
     });
 
     updateRemainBadge();
     renderShortcutQuestion();
+    renderTriviaQuestion();
   </script>
 </body>
 </html>
